@@ -1,0 +1,199 @@
+[gd_scene format=3 uid="uid://doyv4xlyf7a3u"]
+
+[ext_resource type="Script" uid="uid://dcvrkydauod30" path="res://scripts/Main.gd" id="1_m4in"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.071, 0.063, 0.055, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+bg_color = Color(0.122, 0.106, 0.094, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.33, 0.24, 0.6)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 20
+shadow_offset = Vector2(0, 6)
+
+[node name="Main" type="Control" unique_id=401280904]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m4in")
+
+[node name="Background" type="Panel" parent="." unique_id=1007604666]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+
+[node name="TurnLabel" type="Label" parent="." unique_id=413766542]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -120.0
+offset_top = 28.0
+offset_right = 120.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.7, 0.6, 0.45, 1)
+theme_override_font_sizes/font_size = 18
+text = "Turno 1 / 10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LeftChoiceLabel" type="Label" parent="." unique_id=2062074610]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 24.0
+offset_top = -60.0
+offset_right = 383.0
+offset_bottom = 60.0
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.43529412, 0.14509805, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 17
+text = "← Escolha"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="RightChoiceLabel" type="Label" parent="." unique_id=1426579086]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -387.0
+offset_top = -60.0
+offset_right = -24.0
+offset_bottom = 60.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.25, 0.8, 0.4, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 17
+text = "Escolha →"
+horizontal_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CardPivot" type="Control" parent="." unique_id=979699690]
+custom_minimum_size = Vector2(340, 450)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -225.0
+offset_right = 170.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(170, 225)
+
+[node name="CardPanel" type="Panel" parent="CardPivot" unique_id=1185277593]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 336.0
+offset_bottom = 446.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="TintOverlay" type="ColorRect" parent="CardPivot/CardPanel" unique_id=1536191051]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.8, 0.1, 0.1, 0.4)
+
+[node name="MarginContainer" type="MarginContainer" parent="CardPivot/CardPanel" unique_id=1905341979]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="CardContent" type="VBoxContainer" parent="CardPivot/CardPanel/MarginContainer" unique_id=1236214761]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="IconTexture" type="TextureRect" parent="CardPivot/CardPanel/MarginContainer/CardContent" unique_id=794761195]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NarrativeLabel" type="Label" parent="CardPivot/CardPanel/MarginContainer/CardContent" unique_id=886291917]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.88, 0.82, 0.72, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.4)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 16
+text = "Carregando narrativa..."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="LoadingLabel" type="Label" parent="." unique_id=1076950910]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -52.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.6, 0.55, 0.42, 1)
+theme_override_font_sizes/font_size = 14
+text = "✦ Gerando próxima cena..."
+horizontal_alignment = 1
+vertical_alignment = 1

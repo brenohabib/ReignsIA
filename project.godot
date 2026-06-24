@@ -1,0 +1,39 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="ProjetoReignsIA"
+run/main_scene="uid://doyv4xlyf7a3u"
+config/features=PackedStringArray("4.6", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+GameManager="*res://scripts/GameManager.gd"
+StoryLogger="*res://scripts/StoryLogger.gd"
+AIManager="*res://scripts/AIManager.gd"
+
+[display]
+
+window/stretch/aspect="expand"
+
+[dotnet]
+
+project/assembly_name="ProjetoReignsIA"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="mobile"
